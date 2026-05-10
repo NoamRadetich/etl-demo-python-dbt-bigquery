@@ -1,0 +1,27 @@
+name: 'dbt_folder'
+version: '1.0.0'
+
+profile: 'dbt_folder'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  dbt_folder:
+    +persist_docs:
+      relation: true
+      columns: true
+    staging:
+      +materialized: view
+      +schema: staging   # appended to the dataset name above
+    marts:
+      +materialized: table
+      +schema: marts     # appended to the dataset name above

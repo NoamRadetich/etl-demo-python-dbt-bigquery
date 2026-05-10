@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: cpi
+    description: "Mart CPI data"
+    columns:
+      - name: date_
+        description: "The date of the CPI reading"
+      - name: cpi
+        description: "The CPI value"
+
+  - name: cci
+    description: "Mart CPI data"
+    columns:
+      - name: date_
+        description: "The date of the CCI reading"
+      - name: cci
+        description: "The CCI value"
+
+  - name: ccdr
+    description: "Mart CCDR data"
+    columns:
+      - name: date_
+        description: "The date of the reading"
+      - name: ccdr
+        description: "The CCDR value"
+
+  - name: energy_consume
+    description: "Mart US daily energy consumption"
+    columns:
+      - name: date_
+        description: "The date of the reading"
+      - name: timezone
+        description: "The country of the reading"
+      - name: reading
+        description: "the units registered at the time of measure"
+      - name: value_units
+        description: "the unit measure for the reading"
+

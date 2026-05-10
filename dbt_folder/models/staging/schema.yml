@@ -1,0 +1,83 @@
+version: 2
+
+sources:
+  - name: economy_raw
+    database: connection-123
+    schema: economy_raw
+    tables:
+      - name: cpi
+        description: "Raw CPI data"
+        columns:
+          - name: Date
+            description: "The date of the CPI observation"
+          - name: CPI
+            description: "Consumer Price Index value"
+
+      - name: consumer_confidence_index
+        description: "figures for the US Consumer Confidence Index"
+        columns:
+          - name: Date
+            description: "The date of the CCI observation"
+          - name: consumer_confidence_index
+            description: "CCi value"
+
+      - name: credit_card_delinquency
+        description: "figures for the US credit card delinquency"
+        columns:
+          - name: Date
+            description: "The date of the observation"
+          - name: credit_card_delinquency_rate
+            description: "ccdr value"
+      - name: energy_consumption
+        description: "Daily energy consumption figures for the contiguous US (US48) from EIA's API, measured in megawatt-hours"
+        columns:
+          - name: period
+            description: "The date of the energy consumption observation (daily frequency)"
+          - name: respondent
+            description: "Respondent short code (e.g. US48 for contiguous US)"
+          - name: respondent_name
+            description: "Respondent short code name"
+          - name: type
+            description: "Data type code (e.g. D for Demand)"
+          - name: type_name
+            description: "Full name of the data type (e.g. Demand)"
+          - name: value
+            description: "Energy consumption value in megawatt-hours"
+          - name: value_units
+            description: "Unit of measurement for the value (e.g. megawatthours)"
+
+models:
+  - name: stg_cpi
+    description: "Staged CPI data"
+    columns:
+      - name: date_
+        description: "The date of the CPI reading"
+      - name: cpi
+        description: "The CPI value"
+
+  - name: stg_cci
+    description: "Staged CCI data"
+    columns:
+      - name: date_
+        description: "The date of the CCI reading"
+      - name: cci
+        description: "The CCI value"
+
+  - name: stg_ccdr
+    description: "Staged CCDR data"
+    columns:
+      - name: date_
+        description: "The date of the reading"
+      - name: ccdr
+        description: "The CCDR value"
+  - name: stg_energy_consume
+    description: "Staged data for US energy consumption"
+    columns:
+      - name: date_
+        description: "The date of the reading"
+      - name: timezone
+        description: "The area of the reading"
+      - name: reading
+        description: "the units of the reading with 2 decimals"
+      - name: value_units
+        description: "the unit measure of the reading"
