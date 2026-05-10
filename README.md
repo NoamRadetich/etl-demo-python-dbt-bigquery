@@ -56,7 +56,8 @@ Job result validation and error handling
 Data quality checks and assertions
 Execution monitoring with detailed logging
 Project Structure
-Code
+
+
 etl-demo-python-dbt-bigquery/
 ├── scripts/                          # Data extraction modules
 │   ├── austin_crime.py              # Crime data ETL
@@ -74,16 +75,20 @@ etl-demo-python-dbt-bigquery/
 ├── main.py                          # Pipeline orchestration
 └── pyproject.toml                   # Python dependencies
 Key Technical Highlights
-1. Robust Data Validation
-Python
+Robust Data Validation
+python
+
+
 # Pydantic models ensure data quality before loading
 class MeasurementRow(BaseModel):
     id: str
     name: str
     location: Location
     company: list[str]
-2. Retry Logic & Error Handling
-Python
+Retry Logic & Error Handling
+python
+
+
 # Automatic retries with exponential backoff
 @retry(
     stop=stop_after_attempt(3),
@@ -92,17 +97,19 @@ Python
 )
 def fetch_data():
     ...
-3. Environment-Aware Configuration
+Environment-Aware Configuration
 Production Mode: Full ETL + dbt run + tests
 Testing Mode: dbt compile + tests + documentation generation
 Automatic detection via GitHub Actions context
-4. Comprehensive Logging
+Comprehensive Logging
 Detailed execution logs with timestamps
 Job performance metrics
 Data quality validation results
 Running the Project
 Local Setup
 bash
+
+
 # Install dependencies
 uv sync
 
@@ -129,7 +136,8 @@ CI/CD	GitHub Actions
 Data Validation	Pydantic
 Resilience	Tenacity
 Portfolio Value
-This project demonstrates: ✅ End-to-end data pipeline design from ingestion to analytics
+This project demonstrates:
+✅ End-to-end data pipeline design from ingestion to analytics
 ✅ Production-grade Python with type safety and error handling
 ✅ Cloud data warehouse expertise (BigQuery)
 ✅ Modern data stack knowledge (DBT, Python, BigQuery)
