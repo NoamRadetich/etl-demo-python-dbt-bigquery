@@ -1,0 +1,72 @@
+name: PR Review
+
+on:
+  pull_request:
+    branches:
+      - master       # trigger on PRs targeting main; add other branches as needed
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  run-trading-signals:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        ref: ${{ github.event.pull_request.head.ref }}
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.13'
+
+    - name: Install uv
+      run: pip install uv
+
+    - name: Install dependencies
+      run: uv sync
+
+    - name: Create service account file
+      env:
+        SERVICE_ACCOUNT_KEY: ${{ secrets.BIGQUERY_SERVICE_ACCOUNT_KEY }}
+      run: echo "$SERVICE_ACCOUNT_KEY" > connection-24f.json
+
+    - name: Create Fred api key
+      env:
+        FRED_API_SECRET: ${{ secrets.FRED_API }}
+      run: echo "$FRED_API_SECRET" > fred_api.txt
+
+    - name: Create eia api key
+      env:
+        EIA_API_SECRET: ${{ secrets.EIA_API }}
+      run: echo "$EIA_API_SECRET" > eia_api.txt
+
+
+    - name: Set environment variables
+      run: |
+        echo "GOOGLE_APPLICATION_CREDENTIALS=${{ github.workspace }}/connection-24f.json" >> $GITHUB_ENV
+        echo "GCP_PROJECT_ID=${{ secrets.GCP_PROJECT_ID }}" >> $GITHUB_ENV
+        echo "FRED_API_KEY_FILE=${{ github.workspace }}/fred_api.txt" >> $GITHUB_ENV  
+        echo "EIA_API_KEY_FILE=${{ github.workspace }}/eia_api.txt" >> $GITHUB_ENV   
+
+    - name: Clear log file
+      run: echo "" > logfile.txt
+
+
+    - name: Run signals
+      run: uv run python main.py
+
+    - name: Upload log
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: logfile
+        path: logfile.txt
+
+    - name: Clean up credentials
+      if: always()
+      run: rm -f connection-24f.json fred_api.txt eia_api.txt
