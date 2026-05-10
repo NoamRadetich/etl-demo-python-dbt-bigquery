@@ -65,7 +65,7 @@ All processed data is persisted in Google BigQuery with:
 - Batch data loading with LoadJobConfig
 - Time-partitioned tables for performance
 
-### 🧮 DBT (Data Build Tool)
+### 🧮 DBT
 - Modular SQL transformation models
 - Staging and mart layer architecture
 - Automated data quality testing
