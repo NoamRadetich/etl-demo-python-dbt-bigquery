@@ -74,9 +74,6 @@ etl-demo-python-dbt-bigquery/
 │   └── PR_review.yml                # Automated PR validation
 ├── main.py                          # Pipeline orchestration
 └── pyproject.toml                   # Python dependencies
-Key Technical Highlights
-Robust Data Validation
-python
 
 
 # Pydantic models ensure data quality before loading
